@@ -35,3 +35,5 @@ public class ChatController {
                 .content();
     }
 }
+
+spring ai使用aop原理来实现会话的拦截、增强等功能，即Advisor（官方已经封装好了）
