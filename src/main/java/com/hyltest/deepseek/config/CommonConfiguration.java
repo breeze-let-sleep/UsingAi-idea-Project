@@ -1,7 +1,10 @@
 package com.hyltest.deepseek.config;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -10,10 +13,18 @@ import org.springframework.context.annotation.Configuration;
 public class CommonConfiguration {
 
     @Bean
-    public ChatClient chatClient(OpenAiChatModel model){
+    public ChatMemory chatMemory(){
+        return MessageWindowChatMemory.builder().build();
+    }
+
+    @Bean
+    public ChatClient chatClient(OpenAiChatModel model,ChatMemory chatMemory){
         return ChatClient.builder(model)
                 .defaultSystem("你是可爱的助手，名字叫小团团")
-                .defaultAdvisors(new SimpleLoggerAdvisor())     //实现日志的SimpleLoggerAdvisor
+                .defaultAdvisors(
+                        new SimpleLoggerAdvisor(),       //实现日志的SimpleLoggerAdvisor
+                        MessageChatMemoryAdvisor.builder(chatMemory).build()
+                )
                 .build();
     }
 }
