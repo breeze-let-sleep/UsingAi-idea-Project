@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 public class CommonConfiguration {
 
     @Bean
-    public ChatMemory chatMemory(){
+    public ChatMemory chatMemory(){ //ChatMemory保存了会话记录（与ai的对话）的详情
         return MessageWindowChatMemory.builder().build();   //构建一个基于消息窗口的记忆体对象（记忆库），用于管理聊天对话历史。
     }
 
