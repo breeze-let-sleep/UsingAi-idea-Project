@@ -1,6 +1,12 @@
 spring:
   application:
     name: deepseek
+  #配置MyBatis连接数据库的相关配置信息
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/spring_ai
+    username: root
+    password: 1234
   ai:
     openai:
       api-key: sk-a98076395a41483cafc1d9b16df0599f

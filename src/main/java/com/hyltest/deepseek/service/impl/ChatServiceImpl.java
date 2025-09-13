@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 
+import java.util.List;
+
 
 @RequiredArgsConstructor
 @Service
@@ -24,8 +26,14 @@ public class ChatServiceImpl implements ChatService {
     public Flux<String> createChatClient(String prompt, String conversationId) {
         //1、先保存会话id
         //默认用户id为“000000”，为游客登录，后续如果增加登录功能，则需要保存用户id
-        ChatDeepseek chatDeepseek = new ChatDeepseek("000000",conversationId);
-        chatMapper.saveConversationId(chatDeepseek);
+        //如果会话id已经存在，则不需要重复保存
+        String userId = "000000";
+        List<ChatDeepseek> flag=chatMapper.isContainConversationId(userId, conversationId);
+        if (flag.isEmpty()){
+            ChatDeepseek chatDeepseek = new ChatDeepseek(userId,conversationId);
+            chatMapper.saveConversationId(chatDeepseek);
+        }
+
 
         //2、创建聊天助手
         //非流式输出，即等待结果返回再输出
